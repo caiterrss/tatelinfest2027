@@ -168,12 +168,14 @@ h1, h2, h3, p { margin: 0; }
 /* Smiley sits in the corner right of "When", above the end of the date line. */
 .fact-when { position: relative; display: inline-block; }
 .fact-when__smiley { right: -4px; bottom: calc(100% - 1.9em); width: clamp(76px, 10vw, 124px); transform: rotate(30deg); }
-.fact-know { position: relative; display: inline-block; white-space: nowrap; }
-/* Disco ball ~40px right of "Good to know", tilted anticlockwise. */
-.fact-know__disco { left: calc(100% + 40px); top: 50%; width: clamp(96px, 9vw, 150px); transform: translateY(-50%) rotate(-20deg); }
-@media (min-width: 901px) and (max-width: 1150px) {
-  .fact-know__disco { left: auto; right: 8px; top: auto; bottom: calc(100% + 4px); transform: rotate(-20deg); }
-}
+.fact-know { white-space: nowrap; }
+/* Disco ball sits in the gap between the two tomato shapes. */
+.fact-disco { position: relative; z-index: 2; display: block; pointer-events: none;
+  --disco-size: 220px; --disco-right: 0px; width: var(--disco-size); margin: calc(var(--disco-size) * -0.35) var(--disco-right) calc(var(--disco-size) * -0.45) auto;
+  transform: rotate(-20deg); }
+@media (max-width: 1150px) { .fact-disco { --disco-size: 200px; --disco-right: 16px; } }
+@media (max-width: 900px) { .fact-disco { --disco-size: 170px; --disco-right: 40px; } }
+.fact-know-blob { padding-top: var(--know-top, 124px); padding-bottom: var(--know-bottom, 44px); }
 @media (max-width: 900px) { .rsvp-layout { grid-template-columns: 1fr; } }
 
 .ticket { position: relative; background: var(--lilac); color: var(--green); border-radius: 36px; padding: clamp(24px, 4vw, 44px);
@@ -223,7 +225,7 @@ textarea.input { min-height: 96px; resize: vertical; }
   .collage-page { padding-left: 16px; padding-right: 16px; }
   .collage-page .page-title { padding-left: 12px; }
   .blob { padding: 64px 40px 56px; }
-  .collage .sticker:not(.smiley), .rsvp-facts .sticker:not(.smiley) { display: none; }
+  .collage .sticker:not(.smiley), .rsvp-facts .sticker:not(.smiley), .fact-disco { display: none; }
 }
 @media (max-width: 700px) {
   .hero__date { margin-top: calc(var(--title-size) * -0.05); }
