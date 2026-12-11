@@ -269,7 +269,7 @@ html.in-queue .queue { position: fixed; inset: 0; z-index: 100; display: flex; f
 .queue__skip { margin-top: 8px; padding: 6px 4px; border: 0; background: none; color: var(--white); font: inherit; font-size: 16px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .queue__smiley { animation: none; } .queue { transition: none; } }
 
-.ticket-smiley { display: none; }
+.ticket-smiley, .know-disco { display: none; }
 /* Phones and small tablets: When/Where shape, then the ticket overlapping it, then Good to know, then the disco ball (as on the Wix mobile site). */
 @media (max-width: 900px) {
   .rsvp-facts { display: contents; }
@@ -279,7 +279,9 @@ html.in-queue .queue { position: fixed; inset: 0; z-index: 100; display: flex; f
   /* 20px between the shapes' text and the ticket */
   .rsvp-layout > :first-child { order: 2; margin-top: -64px; }
   .rsvp-facts .fact-know-blob { order: 3; margin-top: -64px; padding: 60px calc(12% + 12px) 18px; --blob-shape: url("../images/blob-lozenge-2.svg"); }
-  .rsvp-facts .fact-disco { display: block; order: 4; --disco-size: min(37vw, 156px); margin: -48px 8% 0 auto; transform: rotate(-10deg); }
+  .rsvp-facts .fact-disco { display: none; }
+  /* Placed by js/rsvp.js in the gap under "information", right of "details!)" */
+  .know-disco { display: block; position: absolute; z-index: 2; pointer-events: none; transform: rotate(-10deg); }
   .fact-when__smiley { display: none; }
   .ticket-smiley { display: block; right: -14px; top: calc(-0.7 * clamp(58px, 16vw, 86px)); width: clamp(58px, 16vw, 86px); transform: rotate(25deg); z-index: 3; }
 }
