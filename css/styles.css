@@ -69,12 +69,12 @@ h1, h2, h3, p { margin: 0; }
 .button::after { content: "\203A"; font-family: var(--font-ui); font-weight: 400; }
 .button--mustard { background: var(--mustard); color: var(--green); }
 .button[disabled] { opacity: 0.6; cursor: progress; }
-/* Hover (mouse) and tap (touch): invert to dark green with the button's own colour as text */
+/* Hover (mouse) and tap (touch): lilac button turns mint; mustard button inverts to dark green with mustard text */
 .button { transition: background-color .15s ease, color .15s ease; }
-.button:active { background: var(--green); color: var(--lilac); }
+.button:active { background: var(--mint); color: var(--green); }
 .button--mustard:active { background: var(--green); color: var(--mustard); }
 @media (hover: hover) {
-  .button:hover { background: var(--green); color: var(--lilac); }
+  .button:hover { background: var(--mint); color: var(--green); }
   .button--mustard:hover { background: var(--green); color: var(--mustard); }
 }
 
