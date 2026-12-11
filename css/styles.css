@@ -69,6 +69,14 @@ h1, h2, h3, p { margin: 0; }
 .button::after { content: "\203A"; font-family: var(--font-ui); font-weight: 400; }
 .button--mustard { background: var(--mustard); color: var(--green); }
 .button[disabled] { opacity: 0.6; cursor: progress; }
+/* Hover (mouse) and tap (touch): invert to dark green with the button's own colour as text */
+.button { transition: background-color .15s ease, color .15s ease; }
+.button:active { background: var(--green); color: var(--lilac); }
+.button--mustard:active { background: var(--green); color: var(--mustard); }
+@media (hover: hover) {
+  .button:hover { background: var(--green); color: var(--lilac); }
+  .button--mustard:hover { background: var(--green); color: var(--mustard); }
+}
 
 /* Ticker: the date strip scrolling left, smileys between. */
 .ticker { overflow: hidden; background: var(--mustard); padding: 16px 0; }
@@ -203,6 +211,9 @@ textarea.input { min-height: 96px; resize: vertical; }
 .choice span { display: grid; place-items: center; min-height: 64px; padding: 10px 14px; border: 3px solid var(--green); border-radius: var(--radius-pill);
   background: var(--cream); text-align: center; font-size: 17px; line-height: 1.15; }
 .choice input:checked + span { background: var(--green); border-color: var(--green); color: var(--cream); }
+.choice span { transition: background-color .15s ease, color .15s ease; }
+.choice input:active + span { background: var(--green); color: var(--white); }
+@media (hover: hover) { .choice:hover span { background: var(--green); color: var(--white); } }
 .choice input:focus-visible + span { outline: 3px solid var(--green); outline-offset: 3px; }
 .when-attending[hidden] { display: none; }
 .form .button { justify-self: start; }
