@@ -161,7 +161,7 @@ h1, h2, h3, p { margin: 0; }
 .getthere-smiley { left: 8%; bottom: -74px; }
 .gifts-smiley { display: none; }
 /* Computers: smiley sits just below "No under 14s" (5px+) and just right of "Wedding gifts" (5px+, the grid gap is 8px) */
-.kids-smiley { left: -18px; top: calc(100% - 25px); transform: rotate(-15deg); }
+.kids-smiley { left: -43px; top: calc(100% - 45px); transform: rotate(-15deg); }
 /* "Let's party" ball on the top-right corner of Dress code, over the map if they meet */
 .collage .party-disco { --s: clamp(140px, 16vw, 210px); position: relative; grid-column: 1 / span 4; grid-row: 3; justify-self: end; align-self: start;
   width: var(--s); margin-top: -30px; right: calc(var(--s) * -0.42 + 60px); top: calc(var(--s) * -0.92); transform: rotate(20deg); z-index: 4; }
