@@ -165,6 +165,15 @@ h1, h2, h3, p { margin: 0; }
   .rsvp-facts .blob { padding-right: 72px; }
 }
 .rsvp-facts .blob h2 + p { margin-bottom: 1em; }
+/* Smiley sits in the corner right of "When", above the end of the date line. */
+.fact-when { position: relative; display: inline-block; }
+.fact-when__smiley { right: -4px; bottom: calc(100% - 1.9em); width: clamp(76px, 10vw, 124px); transform: rotate(30deg); }
+.fact-know { position: relative; display: inline-block; white-space: nowrap; }
+/* Disco ball ~40px right of "Good to know", tilted anticlockwise. */
+.fact-know__disco { left: calc(100% + 40px); top: 50%; width: clamp(96px, 9vw, 150px); transform: translateY(-50%) rotate(-20deg); }
+@media (min-width: 901px) and (max-width: 1150px) {
+  .fact-know__disco { left: auto; right: 8px; top: auto; bottom: calc(100% + 4px); transform: rotate(-20deg); }
+}
 @media (max-width: 900px) { .rsvp-layout { grid-template-columns: 1fr; } }
 
 .ticket { position: relative; background: var(--lilac); color: var(--green); border-radius: 36px; padding: clamp(24px, 4vw, 44px);
