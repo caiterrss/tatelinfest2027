@@ -8,7 +8,7 @@ var QUEUE_SECONDS = 10; // roughly how long the queue lasts
 // Status lines, shown one after another while the queue runs.
 var QUEUE_MESSAGES = [
   'Counting wristbands…',
-  'Mopping the sticky floors…',
+  'Putting up the festival tents…',
   'Tuning the headliners’ guitars…',
   'Restocking the jaeger-bombs…',
   'Polishing the disco ball…',

@@ -111,8 +111,8 @@ h1, h2, h3, p { margin: 0; }
 .hero__eyebrow { font-size: clamp(20px, 2.5vw, 32px); }
 .hero__title { --title-size: clamp(42px, 10.3vw, 132px); position: relative; display: inline-block; text-align: left; font-size: var(--title-size); margin-top: 0.04em; }
 .hero__wordmark { position: relative; z-index: 2; font-family: var(--font-display); font-weight: 700; font-size: 1em; line-height: 0.9; letter-spacing: 0.1em; margin-right: -0.1em; }
-/* Starts at the middle of the T's stem (0.45 of the title size). */
-.hero__date { position: relative; z-index: 2; font-size: max(15px, 0.245em); line-height: 1.2; margin-top: 0.15em; margin-left: calc(var(--title-size) * 0.45); }
+/* Lines up with the left edge of the T's stem (0.30 of the title size), tucked close under it. */
+.hero__date { position: relative; z-index: 2; font-size: max(15px, 0.27em); line-height: 1.2; margin-top: calc(var(--title-size) * -0.17); margin-left: calc(var(--title-size) * 0.30); }
 /* The mustard lozenge: wraps "fest" and tucks behind the end of TATELIN. */
 /* The mustard sticker: an oval round "fest", tucked behind the bottom of the N. */
 .fest { position: absolute; z-index: 1; right: -0.36em; top: 0.6em; width: 1.56em; height: 1.29em;
@@ -206,6 +206,7 @@ textarea.input { min-height: 96px; resize: vertical; }
   .collage .sticker:not(.smiley), .rsvp-facts .sticker:not(.smiley) { display: none; }
 }
 @media (max-width: 700px) {
+  .hero__date { margin-top: calc(var(--title-size) * -0.05); }
   .story { margin-top: 12px; }
   .story__disco-right, .story__disco-left { display: none; }
 }
