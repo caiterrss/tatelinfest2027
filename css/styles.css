@@ -148,22 +148,27 @@ h1, h2, h3, p { margin: 0; }
 .collage { position: relative; max-width: 1240px; margin: 40px auto 0; display: grid; grid-template-columns: repeat(12, 1fr); gap: 0 8px; align-items: start; }
 .collage > * { position: relative; }
 .c-getthere { grid-column: 1 / span 6; grid-row: 1; }
-.c-stay { grid-column: 7 / span 5; grid-row: 1; margin-top: 160px; }
-.c-dress { grid-column: 1 / span 4; grid-row: 2; margin-top: 40px; }
-.c-gifts { grid-column: 5 / span 4; grid-row: 2; margin-top: 120px; }
-.c-kids { grid-column: 9 / span 4; grid-row: 2; margin-top: 200px; }
-.map { display: block; width: 100%; height: clamp(300px, 34vw, 420px); border: 0; margin-top: 16px; border-radius: 24px; background: var(--cream); }
+.c-stay { grid-column: 7 / span 5; grid-row: 1; margin-top: 160px; align-self: end; }
+.c-dress { grid-column: 1 / span 4; grid-row: 3; margin-top: 40px; }
+.c-gifts { grid-column: 5 / span 4; grid-row: 3; margin-top: 120px; }
+.c-kids { grid-column: 9 / span 4; grid-row: 3; margin-top: 200px; }
+.map { display: block; width: 100%; height: clamp(300px, 34vw, 420px); border: 0; border-radius: 24px; background: var(--cream); }
+/* Map: centred under the two top blobs, overlapping their bottom corners */
+.c-map { grid-column: 1 / -1; grid-row: 2; justify-self: center; width: min(48vw, 627px); margin-top: var(--map-lift, -40px); z-index: 3; }
 /* Useful information: every blob has its own shape, sized so all the text sits inside it with room to spare */
 .collage .blob { padding: 56px 11%; }
 .collage .blob a { overflow-wrap: anywhere; }
+.getthere-smiley { left: 8%; bottom: -74px; }
+@media (max-width: 860px) { .getthere-smiley { left: auto; right: 6%; bottom: -40px; } }
 .c-getthere { --blob-shape: url("../images/blob-info-1.svg"); }
-.collage .c-stay { --blob-shape: url("../images/blob-info-2.svg"); padding: 72px 15% 84px; }
+.c-stay { --blob-shape: url("../images/blob-info-2.svg"); }
 .c-dress { --blob-shape: url("../images/blob-info-3.svg"); }
 .collage .c-gifts { --blob-shape: url("../images/blob-info-4.svg"); padding: 64px 13%; }
 .c-kids { --blob-shape: url("../images/blob-info-5.svg"); }
 @media (max-width: 860px) {
   .collage { grid-template-columns: 1fr; gap: 12px; }
   .collage > * { grid-column: 1 / -1 !important; grid-row: auto !important; margin-top: 0 !important; }
+  .collage .c-map { width: 100%; margin-top: var(--map-lift-m, -40px) !important; }
 }
 
 /* RSVP */
