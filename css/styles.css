@@ -273,10 +273,14 @@ html.in-queue .queue { position: fixed; inset: 0; z-index: 100; display: flex; f
 /* Phones and small tablets: When/Where shape, then the ticket overlapping it, then Good to know, then the disco ball (as on the Wix mobile site). */
 @media (max-width: 900px) {
   .rsvp-facts { display: contents; }
-  .rsvp-facts > .blob:first-child { order: 1; padding-bottom: 120px; }
+  .rsvp-facts .blob { margin-left: -12px; margin-right: -12px; }
+  .rsvp-facts > .blob:first-child { order: 1; padding: 100px 22%; }
   .rsvp-layout > :first-child { order: 2; margin-top: -90px; }
-  .fact-know-blob { order: 3; margin-top: -60px; --know-top: 130px; --know-bottom: 100px; }
-  .rsvp-facts .fact-disco { display: block; order: 4; --disco-size: min(62vw, 260px); margin: -80px 6% 0 auto; transform: rotate(-10deg); }
+  .rsvp-facts .fact-know-blob { order: 3; margin-top: -60px; padding: 200px 11% 120px; }
+  .rsvp-facts .fact-disco { display: block; order: 4; --disco-size: min(37vw, 156px); margin: -48px 8% 0 auto; transform: rotate(-10deg); }
   .fact-when__smiley { display: none; }
-  .ticket-smiley { display: block; left: -16px; top: calc(-0.7 * clamp(64px, 18vw, 96px)); width: clamp(64px, 18vw, 96px); z-index: 3; }
+  .ticket-smiley { display: block; right: -14px; top: calc(-0.7 * clamp(58px, 16vw, 86px)); width: clamp(58px, 16vw, 86px); transform: rotate(25deg); z-index: 3; }
+}
+@media (max-width: 440px) {
+  .rsvp-facts .blob h2 { font-size: 21px; }
 }
