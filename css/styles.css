@@ -274,10 +274,11 @@ html.in-queue .queue { position: fixed; inset: 0; z-index: 100; display: flex; f
 @media (max-width: 900px) {
   .rsvp-facts { display: contents; }
   .rsvp-facts .blob { margin-left: -12px; margin-right: -12px; }
-  .rsvp-facts > .blob:first-child { order: 1; padding: 170px 21% 40px; }
+  .rsvp-facts > .blob:first-child { order: 1; padding: 18px calc(12% + 12px) 60px; --blob-shape: url("../images/blob-lozenge-1.svg"); }
+  .rsvp-facts .blob p:last-child { margin-bottom: 0; }
   /* 20px between the shapes' text and the ticket */
   .rsvp-layout > :first-child { order: 2; margin-top: -64px; }
-  .rsvp-facts .fact-know-blob { order: 3; margin-top: -244px; padding: 240px 10% 100px; }
+  .rsvp-facts .fact-know-blob { order: 3; margin-top: -64px; padding: 60px calc(12% + 12px) 18px; --blob-shape: url("../images/blob-lozenge-2.svg"); }
   .rsvp-facts .fact-disco { display: block; order: 4; --disco-size: min(37vw, 156px); margin: -48px 8% 0 auto; transform: rotate(-10deg); }
   .fact-when__smiley { display: none; }
   .ticket-smiley { display: block; right: -14px; top: calc(-0.7 * clamp(58px, 16vw, 86px)); width: clamp(58px, 16vw, 86px); transform: rotate(25deg); z-index: 3; }
