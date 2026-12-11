@@ -9,6 +9,7 @@ useful-information.html    Useful information
 css/styles.css             design tokens + all styles
 js/config.js               where the RSVP form sends answers (paste your URL here)
 js/rsvp.js                 the RSVP form's behaviour
+js/queue.js                the pretend ticket queue (status lines and length at the top)
 apps-script/Code.gs        saves RSVPs into the "Tatelin fest 2027" Google Sheet
 fonts/, images/            Horizon Bold, Bugaki, and the site's images and blob shapes
 ```
@@ -40,8 +41,12 @@ Guests never get access to the spreadsheet: the script writes on your behalf, an
 2. In the repository: **Settings → Pages → Build and deployment → Deploy from a branch**, then pick `main` and `/ (root)`.
 3. The site will be live at `https://<your-username>.github.io/<repo-name>/` within a minute or two. To use your own domain (e.g. tatelinfest.com), add it under **Custom domain** on the same page.
 
+## The ticket queue
+
+The first page someone opens in a visit shows a pretend ticket queue for about 10 seconds, then takes them to the About page. It shows once per visit; closing the browser resets it. To change the status lines or how long it lasts, edit the top of `js/queue.js`.
+
 ## Notes
 
-- Colours and type come from the Tatelinfest design system. Text on the mustard, lilac and tomato blobs is dark ink rather than the cream used on Wix, because cream on those colours is hard to read (under 2:1 contrast). The ticket button uses ink too; set `--button-ink: var(--green)` in `css/styles.css` to get the Wix look back.
+- Colours and type come from the Tatelinfest design system. Text on mustard and lilac is festival green (#097d4c); text on tomato is near-black, because green on tomato is unreadable.
 - Fonts: Horizon Bold (Fontense) and Bugaki (Kulokale Studio) are the files from the Wix site. Bugaki is licensed for personal use, which covers a wedding site.
 - The hotel map on the Useful information page is a Google Maps embed searching for hotels near The Depot.

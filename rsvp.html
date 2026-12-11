@@ -14,21 +14,9 @@
 <link rel="preload" href="fonts/Horizon-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Bugaki-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
-<script>try { if (!sessionStorage.getItem('tatelinfest-queued')) document.documentElement.classList.add('in-queue'); } catch (e) {}</script>
+<script>try { if (!sessionStorage.getItem('tatelinfest-queued')) { var r = document.documentElement; r.classList.add('in-queue'); setTimeout(function () { if (!document.querySelector('.queue')) r.classList.remove('in-queue'); }, 4000); } } catch (e) {}</script>
 </head>
 <body>
-<div class="queue" id="queue" role="dialog" aria-modal="true" aria-labelledby="queue-title" aria-describedby="queue-note">
-  <img class="queue__smiley" src="images/smiley.svg" alt="">
-  <h1 class="queue__title" id="queue-title">You’re in the queue for Tatelinfest 2027</h1>
-  <p class="queue__note" id="queue-note">Please do not refresh this page. You’ll be let in automatically when it’s your turn.</p>
-  <dl class="queue__stats">
-    <div><dt>Your place in the queue</dt><dd class="queue__pos" id="queue-pos">…</dd></div>
-    <div><dt>Estimated wait</dt><dd class="queue__wait" id="queue-wait">10 seconds</dd></div>
-  </dl>
-  <div class="queue__bar" role="progressbar" aria-label="Queue progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="queue__fill"></span></div>
-  <p class="queue__status" id="queue-status" aria-live="polite"></p>
-  <button class="queue__skip" type="button">Got a VIP wristband? Skip the queue</button>
-</div>
 <nav class="nav" aria-label="Main">
   <a href="index.html">About Tatelinfest 2027</a>
   <a href="rsvp.html" aria-current="page">Get your tickets (RSVP)</a>
@@ -135,8 +123,8 @@
   <small>© 2026 Tatelinfest. All rights reserved.</small>
   <a href="mailto:tatelinfest@gmail.com">tatelinfest@gmail.com</a>
 </footer>
-<script src="js/queue.js"></script>
 <script src="js/config.js"></script>
 <script src="js/rsvp.js"></script>
+<script src="js/queue.js"></script>
 </body>
 </html>
