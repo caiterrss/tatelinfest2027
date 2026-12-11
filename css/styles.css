@@ -171,14 +171,14 @@ h1, h2, h3, p { margin: 0; }
 @media (max-width: 860px) {
   .getthere-smiley { display: none; }
   .c-getthere { z-index: 5; }
-  .collage .sticker.m-sticker.getthere-disco { display: block; --s: calc(1.3 * clamp(64px, 9vw, 110px)); width: var(--s); right: 6%; bottom: calc(var(--s) * -0.68); z-index: 5; }
+  .collage .sticker.m-sticker.getthere-disco { display: block; --s: 110px; width: var(--s); right: 6%; bottom: calc(var(--s) * -0.82); z-index: 5; }
   .gifts-smiley { right: auto; left: 4%; transform: rotate(20deg); }
   .c-gifts { z-index: 5; }
-  .collage .sticker.m-sticker.kids-heart { display: block; --s: 104px; width: var(--s); right: 2%; top: -74px; transform: rotate(15deg); z-index: 6; }
+  .collage .sticker.m-sticker.kids-heart { display: block; --s: 140px; width: var(--s); right: 2%; top: -102px; transform: rotate(15deg); z-index: 6; }
   .c-kids { z-index: 6; }
 }
 @media (max-width: 440px) {
-  .collage .sticker.m-sticker.kids-heart { --s: 94px; }
+  .collage .sticker.m-sticker.kids-heart { --s: 124px; top: -106px; right: 0; }
 }
 .c-getthere { --blob-shape: url("../images/blob-info-1.svg"); }
 .c-stay { --blob-shape: url("../images/blob-info-2.svg"); }
@@ -190,6 +190,8 @@ h1, h2, h3, p { margin: 0; }
   .collage > * { grid-column: 1 / -1 !important; grid-row: auto !important; margin-top: 0 !important; }
   .collage .c-map { width: 100%; margin-top: var(--map-lift-m, -40px) !important; }
   .collage .c-dress { margin-top: -42px !important; }
+  .collage .c-kids { margin-top: 36px !important; }
+  .collage .c-stay { margin-top: 24px !important; }
 }
 
 /* RSVP */
