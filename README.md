@@ -19,10 +19,10 @@ From this folder, run `python3 -m http.server` and open http://localhost:8000. (
 
 ## Connect the RSVP form to the spreadsheet
 
-The form saves each RSVP as a row in a new **RSVPs** tab of the "Tatelin fest 2027" spreadsheet. The tab is created on the first RSVP, with columns that match the Guest list tab (First name, Last name, Email address), plus Coming?, Also on the invite, Dietary requirements, Song request and Message for us.
+The form saves RSVPs in a new **RSVPs** tab of the "Tatelin fest 2027" spreadsheet, created on the first RSVP. Each RSVP can book up to 6 ticket holders, and **each ticket holder gets their own row**, so you can count heads and filter dietary requirements directly. Columns: Submitted at, First name, Last name (matching the Guest list tab), Coming?, Ticket holder (e.g. "2 of 3"), Booked by, Email address (the booker's), Dietary requirements, Song request, Agreed to T&Cs, Message for us.
 
 1. Open the spreadsheet, then **Extensions → Apps Script**.
-2. Delete what's in `Code.gs`, paste in everything from `apps-script/Code.gs`, and save.
+2. Delete what's in `Code.gs`, paste in everything from `apps-script/Code.gs`, and **save** (the disk icon, or Ctrl/Cmd+S). Deploying before saving publishes an empty script.
 3. **Deploy → New deployment**, choose type **Web app**, set *Execute as* **Me** and *Who has access* **Anyone**, then **Deploy**. Approve the permissions it asks for: it needs your spreadsheet, and Gmail for the confirmation emails.
 4. Copy the **Web app URL** (it ends in `/exec`) into `js/config.js`:
    ```js
@@ -30,7 +30,7 @@ The form saves each RSVP as a row in a new **RSVPs** tab of the "Tatelin fest 20
    ```
 5. Send yourself a test RSVP, check the row appears, then delete it.
 
-In `Code.gs` you can switch off the guest confirmation email (`SEND_CONFIRMATION_EMAIL = false`) or the email to you on each RSVP (`NOTIFY_EMAIL = ''`). If you change `Code.gs` later, use **Deploy → Manage deployments → Edit → New version** so the URL stays the same.
+In `Code.gs` you can switch off the guest confirmation email (`SEND_CONFIRMATION_EMAIL = false`) or the email to you on each RSVP (`NOTIFY_EMAIL = ''`). If you change `Code.gs` later, paste and save it, then use **Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy**, so the URL stays the same. Until you do this, the live form keeps running the old version.
 
 Guests never get access to the spreadsheet: the script writes on your behalf, and the web address only accepts new RSVPs.
 

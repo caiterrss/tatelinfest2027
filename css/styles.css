@@ -197,3 +197,16 @@ textarea.input { min-height: 96px; resize: vertical; }
   .story__disco-left { display: none; }
 }
 .confirm { scroll-margin-top: 110px; }
+
+/* RSVP: sections, ticket holders, terms */
+.form__section { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; font-size: 20px; line-height: 1; letter-spacing: 0.03em; margin: 8px 0 0; padding: 0; }
+select.input { appearance: none; padding-right: 44px; cursor: pointer;
+  background: var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%230d0d0d' stroke-width='2.5'/%3E%3C/svg%3E") right 18px center / 14px 9px no-repeat; }
+.holder { display: grid; gap: 16px; margin: 0; padding: 20px; border: 3px dashed rgba(13, 13, 13, 0.35); border-radius: 24px; }
+.holder > legend { padding: 0 8px; }
+.terms { display: grid; gap: 14px; }
+.terms__box { max-height: 260px; overflow-y: auto; padding: 18px 20px; border: 3px solid var(--ink); border-radius: 18px; background: var(--cream); font-size: 16px; line-height: 1.35; }
+.terms__box h4 { margin: 14px 0 4px; font-family: var(--font-display); font-weight: 700; text-transform: uppercase; font-size: 13px; letter-spacing: 0.04em; }
+.terms__box p { margin: 0; }
+.check { display: flex; align-items: center; gap: 12px; cursor: pointer; font-size: 18px; }
+.check input { width: 26px; height: 26px; flex: none; accent-color: var(--green); }

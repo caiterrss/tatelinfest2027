@@ -14,18 +14,21 @@ const SEND_CONFIRMATION_EMAIL = true;
 // Email the couple on every RSVP. Leave '' to turn off.
 const NOTIFY_EMAIL = 'tatelinfest@gmail.com';
 
-// Column order in the RSVPs tab. First name / Last name / Email match the Guest list tab.
+// One row per ticket holder. First name / Last name / Email address match the Guest list tab.
 const COLUMNS = [
   ['submittedAt', 'Submitted at'],
   ['firstName', 'First name'],
   ['lastName', 'Last name'],
-  ['email', 'Email address'],
   ['attending', 'Coming?'],
-  ['partyNames', 'Also on the invite'],
+  ['holder', 'Ticket holder'],
+  ['bookedBy', 'Booked by'],
+  ['email', 'Email address'],
   ['dietary', 'Dietary requirements'],
   ['song', 'Song request'],
+  ['terms', 'Agreed to T&Cs'],
   ['message', 'Message for us'],
 ];
+const MAX_EXTRA = 5; // up to 6 ticket holders per RSVP
 
 function doPost(e) {
   try {
@@ -37,33 +40,52 @@ function doPost(e) {
     const firstName = clean_(p.firstName, 80);
     const lastName = clean_(p.lastName, 80);
     const email = clean_(p.email, 200);
-    const attending = p.attending === 'yes' ? 'Yes' : p.attending === 'no' ? 'No' : '';
-    if (!firstName || !lastName || !email || !attending) {
+    const going = p.attending === 'yes';
+    if (!firstName || !lastName || !email || (p.attending !== 'yes' && p.attending !== 'no')) {
       return json_({ ok: false, error: 'Please fill in your name, email and whether you can come.' });
     }
+    if (going && p.terms !== 'yes') {
+      return json_({ ok: false, error: 'Please agree to the terms and conditions.' });
+    }
 
-    const row = {
-      submittedAt: new Date(),
-      firstName: firstName,
-      lastName: lastName,
-      email: email,
-      attending: attending,
-      partyNames: clean_(p.partyNames, 300),
-      dietary: attending === 'Yes' ? clean_(p.dietary, 500) : '',
-      song: attending === 'Yes' ? clean_(p.song, 200) : '',
-      message: clean_(p.message, 1000),
-    };
+    const extra = going ? Math.max(0, Math.min(MAX_EXTRA, parseInt(p.extraCount, 10) || 0)) : 0;
+    const people = [{ first: firstName, last: lastName, dietary: p.dietary1, song: p.song1 }];
+    for (let n = 2; n <= extra + 1; n++) {
+      const f = clean_(p['first' + n], 80), l = clean_(p['last' + n], 80);
+      if (!f || !l) return json_({ ok: false, error: 'Please add a first and last name for ticket holder ' + n + '.' });
+      people.push({ first: f, last: l, dietary: p['dietary' + n], song: p['song' + n] });
+    }
+
+    const now = new Date();
+    const bookedBy = firstName + ' ' + lastName;
+    const message = clean_(p.message, 1000);
+    const rows = people.map(function (h, i) {
+      const row = {
+        submittedAt: now,
+        firstName: h.first,
+        lastName: h.last,
+        attending: going ? 'Yes' : 'No',
+        holder: (i + 1) + ' of ' + people.length,
+        bookedBy: bookedBy,
+        email: email,
+        dietary: going ? clean_(h.dietary, 500) : '',
+        song: going ? clean_(h.song, 200) : '',
+        terms: going ? 'Yes' : '',
+        message: i === 0 ? message : '',
+      };
+      return COLUMNS.map(function (c) { return row[c[0]]; });
+    });
 
     const lock = LockService.getScriptLock();
     lock.waitLock(20000);
     try {
       const sheet = getTab_();
-      sheet.appendRow(COLUMNS.map(function (c) { return row[c[0]]; }));
+      sheet.getRange(sheet.getLastRow() + 1, 1, rows.length, COLUMNS.length).setValues(rows);
     } finally {
       lock.releaseLock();
     }
 
-    notify_(row);
+    notify_({ firstName: firstName, email: email, going: going, people: people, bookedBy: bookedBy, rows: rows });
     return json_({ ok: true });
   } catch (err) {
     console.error(err);
@@ -89,19 +111,26 @@ function getTab_() {
   return sheet;
 }
 
-function notify_(row) {
-  const name = row.firstName + ' ' + row.lastName;
-  if (SEND_CONFIRMATION_EMAIL && /@/.test(row.email)) {
-    const body = row.attending === 'Yes'
-      ? 'Hi ' + row.firstName + ',\n\nYour wristband is booked! See you at Tatelinfest.\n\n' +
+function notify_(r) {
+  const names = r.people.map(function (h) { return h.first + ' ' + h.last; });
+  if (SEND_CONFIRMATION_EMAIL && /@/.test(r.email)) {
+    const body = r.going
+      ? 'Hi ' + r.firstName + ',\n\n' +
+        (names.length > 1 ? 'Wristbands booked for: ' + names.join(', ') + '.' : 'Your wristband is booked!') +
+        ' See you at Tatelinfest.\n\n' +
         'Friday 10 September 2027, 5pm to 1am\nThe Depot, 1 Carpenters Mews, North Road, London N7 9EF\n' +
         'Dress code: summer cocktail. No under 14s.\n\nCaitlin & James'
-      : 'Hi ' + row.firstName + ',\n\nThanks for letting us know. We\'ll miss you at Tatelinfest!\n\nCaitlin & James';
-    MailApp.sendEmail({ to: row.email, subject: 'Tatelinfest 2027: your RSVP', body: body, name: 'Tatelinfest' });
+      : 'Hi ' + r.firstName + ',\n\nYour RSVP has been received. We\'re sorry to hear you can\'t make it to Tatelinfest 2027! ' +
+        'Your ticket has been returned to the box office, but we\'ll make sure the headliners know you\'re sending your love from afar.\n\nCaitlin & James';
+    MailApp.sendEmail({ to: r.email, subject: 'Tatelinfest 2027: your RSVP', body: body, name: 'Tatelinfest' });
   }
   if (NOTIFY_EMAIL) {
-    MailApp.sendEmail(NOTIFY_EMAIL, 'RSVP: ' + name + ' (' + row.attending + ')',
-      COLUMNS.map(function (c) { return c[1] + ': ' + row[c[0]]; }).join('\n'));
+    const header = COLUMNS.map(function (c) { return c[1]; });
+    const lines = r.rows.map(function (row) {
+      return row.map(function (v, i) { return header[i] + ': ' + v; }).join('\n');
+    });
+    MailApp.sendEmail(NOTIFY_EMAIL, 'RSVP: ' + r.bookedBy + ' (' + (r.going ? 'Going, ' + names.length : 'Not going') + ')',
+      lines.join('\n\n'));
   }
 }
 
