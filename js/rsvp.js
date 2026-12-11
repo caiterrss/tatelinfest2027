@@ -105,3 +105,37 @@
       });
   });
 })();
+
+// Phones: put the disco ball over the Good to know blob, in the gap under "information" and right of "details!)",
+// 10px clear of any text. Same size as before; the blob itself is not changed.
+(function () {
+  var img = document.querySelector('.know-disco');
+  if (!img) return;
+  var blob = img.parentNode, ps = blob.querySelectorAll('p'), layout = document.querySelector('.rsvp-layout');
+  function rows(el) {
+    var r = document.createRange(); r.selectNodeContents(el); var out = [];
+    Array.prototype.forEach.call(r.getClientRects(), function (q) {
+      var row = out.filter(function (o) { return Math.abs(o.top - q.top) < 4; })[0];
+      if (row) { row.right = Math.max(row.right, q.right); row.bottom = Math.max(row.bottom, q.bottom); row.left = Math.min(row.left, q.left); }
+      else out.push({ top: q.top, bottom: q.bottom, left: q.left, right: q.right });
+    });
+    return out.sort(function (a, b) { return a.top - b.top; });
+  }
+  function place() {
+    if (getComputedStyle(img).display === 'none') { layout.style.paddingBottom = ''; return; }
+    var B = blob.getBoundingClientRect(), GAP = 10, size = img.offsetWidth, edge = document.documentElement.clientWidth - 8;
+    var r1 = rows(ps[0]), r2 = rows(ps[1]);
+    var last = r1[r1.length - 1], above = r1[r1.length - 2] || last;
+    var noUnder = Math.max.apply(null, r2.map(function (q) { return q.right; }));
+    var left = Math.max(last.right, noUnder) + GAP, top = above.bottom + GAP;
+    if (left + size > edge) { left = noUnder + GAP; top = last.bottom + GAP; }  // narrow phones: drop just below the "details!)" line
+    img.style.left = (left - B.left) + 'px';
+    img.style.top = (top - B.top) + 'px';
+    // room under the layout for the part of the ball that hangs below the blob (the blob itself is untouched)
+    layout.style.paddingBottom = Math.max(0, top + size - B.bottom + 16) + 'px';
+  }
+  window.addEventListener('resize', place);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+  window.addEventListener('load', place);
+  place();
+})();
