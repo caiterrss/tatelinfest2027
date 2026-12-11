@@ -274,13 +274,15 @@ html.in-queue .queue { position: fixed; inset: 0; z-index: 100; display: flex; f
 @media (max-width: 900px) {
   .rsvp-facts { display: contents; }
   .rsvp-facts .blob { margin-left: -12px; margin-right: -12px; }
-  .rsvp-facts > .blob:first-child { order: 1; padding: 100px 22%; }
-  .rsvp-layout > :first-child { order: 2; margin-top: -90px; }
-  .rsvp-facts .fact-know-blob { order: 3; margin-top: -60px; padding: 200px 11% 120px; }
+  .rsvp-facts > .blob:first-child { order: 1; padding: 120px 30% 80px; }
+  /* 20px between the shapes' text and the ticket */
+  .rsvp-layout > :first-child { order: 2; margin-top: -104px; }
+  .rsvp-facts .fact-know-blob { order: 3; margin-top: -304px; padding: 300px 20% 100px; }
   .rsvp-facts .fact-disco { display: block; order: 4; --disco-size: min(37vw, 156px); margin: -48px 8% 0 auto; transform: rotate(-10deg); }
   .fact-when__smiley { display: none; }
   .ticket-smiley { display: block; right: -14px; top: calc(-0.7 * clamp(58px, 16vw, 86px)); width: clamp(58px, 16vw, 86px); transform: rotate(25deg); z-index: 3; }
 }
 @media (max-width: 440px) {
   .rsvp-facts .blob h2 { font-size: 21px; }
+  .fact-know { white-space: normal; }
 }
