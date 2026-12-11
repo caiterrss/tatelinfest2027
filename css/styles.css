@@ -171,11 +171,11 @@ h1, h2, h3, p { margin: 0; }
 .fact-know { white-space: nowrap; }
 /* Disco ball sits in the gap between the two tomato shapes. */
 .fact-disco { position: relative; z-index: 2; display: block; pointer-events: none;
-  --disco-size: 220px; --disco-right: 0px; width: var(--disco-size); margin: calc(var(--disco-size) * -0.35) var(--disco-right) calc(var(--disco-size) * -0.45) auto;
+  --disco-size: 190px; --disco-right: 0px; width: var(--disco-size); margin: calc(var(--disco-size) * -0.39) var(--disco-right) calc(var(--disco-size) * -0.41) auto;
   transform: rotate(-20deg); }
-@media (max-width: 1150px) { .fact-disco { --disco-size: 200px; --disco-right: 16px; } }
-@media (max-width: 900px) { .fact-disco { --disco-size: 170px; --disco-right: 40px; } }
-.fact-know-blob { padding-top: var(--know-top, 124px); padding-bottom: var(--know-bottom, 44px); }
+@media (max-width: 1150px) { .fact-disco { --disco-size: 175px; --disco-right: 16px; } }
+@media (max-width: 900px) { .fact-disco { --disco-size: 160px; --disco-right: 40px; } }
+.fact-know-blob { padding-top: var(--know-top, 104px); padding-bottom: var(--know-bottom, 64px); }
 @media (max-width: 900px) { .rsvp-layout { grid-template-columns: 1fr; } }
 
 .ticket { position: relative; background: var(--lilac); color: var(--green); border-radius: 36px; padding: clamp(24px, 4vw, 44px);
