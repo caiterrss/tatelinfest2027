@@ -158,7 +158,8 @@ h1, h2, h3, p { margin: 0; }
 /* Useful information: every blob has its own shape, sized so all the text sits inside it with room to spare */
 .collage .blob { padding: 56px 11%; }
 .collage .blob a { overflow-wrap: anywhere; }
-.getthere-smiley { left: 8%; bottom: -74px; }
+.getthere-smiley { left: 8%; bottom: -74px; transform: rotate(-15deg); }
+.heart-disco { --s: clamp(156px, 20.8vw, 260px); width: var(--s); left: calc(var(--s) * -0.22); top: calc(var(--s) * -1.04); transform: rotate(15deg); z-index: 4; }
 .gifts-smiley { display: none; }
 /* Computers: smiley sits just below "No under 14s" (5px+) and just right of "Wedding gifts" (5px+, the grid gap is 8px) */
 .kids-smiley { left: -43px; top: calc(100% - 45px); transform: rotate(-15deg); }
