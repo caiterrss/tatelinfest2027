@@ -171,7 +171,7 @@ h1, h2, h3, p { margin: 0; }
 @media (max-width: 860px) {
   .getthere-smiley { display: none; }
   .c-getthere { z-index: 5; }
-  .collage .sticker.m-sticker.getthere-disco { display: block; --s: 115px; width: var(--s); right: 6%; bottom: calc(var(--s) * -0.82 + 6px); transform: rotate(-30deg); z-index: 5; }
+  .collage .sticker.m-sticker.getthere-disco { display: block; --s: 160px; width: var(--s); right: -14px; bottom: calc(var(--s) * -0.82); transform: rotate(-30deg); z-index: 5; }
   .gifts-smiley { right: auto; left: 4%; transform: rotate(20deg); }
   .c-gifts { z-index: 5; }
   .collage .sticker.m-sticker.kids-heart { display: block; --s: 165px; width: var(--s); right: 2%; top: -122px; transform: rotate(15deg); z-index: 6; }
@@ -179,6 +179,7 @@ h1, h2, h3, p { margin: 0; }
 }
 @media (max-width: 480px) {
   .collage .sticker.m-sticker.kids-heart { --s: 135px; top: -116px; }
+  .collage .sticker.m-sticker.getthere-disco { --s: 118px; bottom: calc(var(--s) * -0.82 + 6px); }
 }
 @media (max-width: 440px) {
   .collage .sticker.m-sticker.kids-heart { right: 0; }
