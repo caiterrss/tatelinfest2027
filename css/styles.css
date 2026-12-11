@@ -157,11 +157,12 @@ h1, h2, h3, p { margin: 0; }
 /* The ticket slightly overlaps the blobs; their text shifts right to stay clear. */
 @media (min-width: 901px) {
   .rsvp-layout { gap: 0; }
-  .rsvp-facts { margin-left: -64px; }
-  .rsvp-facts .blob { padding-left: calc(clamp(32px, 6vw, 72px) + 64px); }
+  /* Blobs tuck well under the ticket; their text starts just clear of its edge. */
+  .rsvp-facts { margin-left: -150px; }
+  .rsvp-facts .blob { padding-left: 176px; }
 }
 @media (min-width: 901px) and (max-width: 1150px) {
-  .rsvp-facts .blob { padding-right: 84px; }
+  .rsvp-facts .blob { padding-right: 72px; }
 }
 .rsvp-facts .blob h2 + p { margin-bottom: 1em; }
 @media (max-width: 900px) { .rsvp-layout { grid-template-columns: 1fr; } }
