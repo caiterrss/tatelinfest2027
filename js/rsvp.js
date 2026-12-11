@@ -105,35 +105,3 @@
       });
   });
 })();
-
-// Phones: tuck the disco ball into the gap under "information", right of "details!)", 10px clear of any text.
-(function () {
-  var img = document.querySelector('.know-disco');
-  if (!img) return;
-  var blob = img.parentNode, ps = blob.querySelectorAll('p');
-  function lines(el) { var r = document.createRange(); r.selectNodeContents(el); return Array.prototype.slice.call(r.getClientRects()); }
-  function place() {
-    if (getComputedStyle(img).display === 'none') { blob.style.marginBottom = ''; return; }
-    var B = blob.getBoundingClientRect(), GAP = 10;
-    var l1 = lines(ps[0]), l2 = lines(ps[1]);
-    // group fragments into visual lines by their top
-    var rows = [];
-    l1.forEach(function (q) { var row = rows.filter(function (r) { return Math.abs(r.top - q.top) < 4; })[0];
-      if (row) { row.right = Math.max(row.right, q.right); row.bottom = Math.max(row.bottom, q.bottom); } else rows.push({ top: q.top, bottom: q.bottom, right: q.right }); });
-    rows.sort(function (a, b) { return a.top - b.top; });
-    var last = rows[rows.length - 1], above = rows[rows.length - 2] || last;
-    var left = Math.max(last.right, Math.max.apply(null, l2.map(function (q) { return q.right; }))) + GAP;
-    var top = above.bottom + GAP;
-    var room = B.right - 14 - left;
-    var size = Math.max(90, Math.min(156, room));
-    img.style.width = size + 'px';
-    img.style.left = (left - B.left + Math.max(0, (room - size) / 2)) + 'px';
-    img.style.top = (top - B.top) + 'px';
-    // keep room below the blob for any part of the ball hanging out of it
-    blob.style.marginBottom = Math.max(0, top + size - B.bottom + 16) + 'px';
-  }
-  window.addEventListener('resize', place);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
-  window.addEventListener('load', place);
-  place();
-})();
