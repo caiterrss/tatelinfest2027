@@ -69,13 +69,14 @@ h1, h2, h3, p { margin: 0; }
 .button::after { content: "\203A"; font-family: var(--font-ui); font-weight: 400; }
 .button--mustard { background: var(--mustard); color: var(--green); }
 .button[disabled] { opacity: 0.6; cursor: progress; }
-/* Hover (mouse) and tap (touch): lilac button pops up with a hard mustard shadow; mustard button inverts to dark green with mustard text */
+/* Hover (mouse) and tap (touch): every button pops up and left with a hard mustard shadow.
+   Lilac buttons stay lilac; mustard buttons invert to dark green with mustard text. */
 .button { transition: background-color .15s ease, color .15s ease, transform .15s ease, box-shadow .15s ease; }
 .button:active { transform: translate(-4px, -4px); box-shadow: 6px 6px 0 var(--mustard); }
-.button--mustard:active { background: var(--green); color: var(--mustard); transform: none; box-shadow: none; }
+.button--mustard:active { background: var(--green); color: var(--mustard); }
 @media (hover: hover) {
   .button:hover { transform: translate(-4px, -4px); box-shadow: 6px 6px 0 var(--mustard); }
-  .button--mustard:hover { background: var(--green); color: var(--mustard); transform: none; box-shadow: none; }
+  .button--mustard:hover { background: var(--green); color: var(--mustard); }
 }
 
 /* Ticker: the date strip scrolling left, smileys between. */
@@ -251,9 +252,9 @@ textarea.input { min-height: 96px; resize: vertical; }
 .choice span { display: grid; place-items: center; min-height: 64px; padding: 10px 14px; border: 3px solid var(--green); border-radius: var(--radius-pill);
   background: var(--cream); text-align: center; font-size: 17px; line-height: 1.15; }
 .choice input:checked + span { background: var(--green); border-color: var(--green); color: var(--cream); }
-.choice span { transition: background-color .15s ease, color .15s ease; }
-.choice input:active + span { background: var(--green); color: var(--white); }
-@media (hover: hover) { .choice:hover span { background: var(--green); color: var(--white); } }
+.choice span { transition: background-color .15s ease, color .15s ease, transform .15s ease, box-shadow .15s ease; }
+.choice input:active + span { background: var(--green); color: var(--white); transform: translate(-4px, -4px); box-shadow: 6px 6px 0 var(--mustard); }
+@media (hover: hover) { .choice:hover span { background: var(--green); color: var(--white); transform: translate(-4px, -4px); box-shadow: 6px 6px 0 var(--mustard); } }
 .choice input:focus-visible + span { outline: 3px solid var(--green); outline-offset: 3px; }
 .when-attending[hidden] { display: none; }
 .form .button { justify-self: start; }
@@ -262,10 +263,9 @@ textarea.input { min-height: 96px; resize: vertical; }
 .honeypot { position: absolute; left: -9999px; }
 
 .confirm { text-align: center; }
+.confirm__next { margin: 28px auto 8px; }
+.confirm__next .button { font-size: clamp(14px, 2vw, 19px); }
 .confirm h2 { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; font-size: clamp(28px, 4vw, 44px); line-height: 0.95; margin-bottom: 16px; }
-.wristband { margin: 28px auto 8px; max-width: 460px; padding: 18px 28px; border-radius: var(--radius-pill); background: var(--mustard); color: var(--green);
-  font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; font-size: 15px; line-height: 1.4;
-  background-image: repeating-linear-gradient(90deg, transparent 0 18px, rgba(9,125,76,.12) 18px 20px); }
 
 /* ---------- Small screens ---------- */
 @media (max-width: 900px) {

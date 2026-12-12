@@ -42,7 +42,7 @@
     terms.required = yes;
     // Hidden ticket-holder fields must not block a "not going" reply.
     holders.querySelectorAll('input[required]').forEach(function (el) { el.disabled = !yes; });
-    submit.textContent = yes ? 'Get my wristband' : attendingValue() === 'no' ? 'Send my regrets' : 'Send my RSVP';
+    submit.textContent = yes ? 'Secure my ticket' : 'Send my RSVP';
   }
 
   form.addEventListener('change', function (e) {
@@ -82,15 +82,14 @@
         var title = confirm.querySelector('[data-confirm-title]');
         var body = confirm.querySelector('[data-confirm-body]');
         if (yes) {
-          title.textContent = 'You’re on the list, ' + first + '!';
-          body.textContent = (count > 1 ? count + ' wristbands booked. ' : 'Your wristband is booked. ') +
-            'We’ve sent a confirmation to ' + data.get('email') + '.';
+          title.textContent = 'Ticket secured!';
+          body.textContent = 'You’re going to Tatelinfest 2027! We’ve sent a confirmation to ' + data.get('email') + '.';
         } else {
           title.textContent = 'Sorry you can’t make it!';
           body.textContent = 'Your RSVP has been received. We’re sorry to hear you can’t make it to Tatelinfest 2027! ' +
             'Your ticket has been returned to the box office, but we’ll make sure the headliners know you’re sending your love from afar.';
         }
-        confirm.querySelector('.wristband').hidden = !yes;
+        confirm.querySelector('.confirm__next').hidden = !yes;
         ticket.hidden = true;
         confirm.hidden = false;
         confirm.focus();
