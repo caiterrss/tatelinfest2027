@@ -92,6 +92,7 @@
         confirm.querySelector('.confirm__next').hidden = !yes;
         ticket.hidden = true;
         confirm.hidden = false;
+        var lay = document.querySelector('.rsvp-layout'); if (lay) lay.classList.add('is-confirmed');
         confirm.focus();
       })
       .catch(function (err) {
