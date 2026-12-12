@@ -69,13 +69,13 @@ h1, h2, h3, p { margin: 0; }
 .button::after { content: "\203A"; font-family: var(--font-ui); font-weight: 400; }
 .button--mustard { background: var(--mustard); color: var(--green); }
 .button[disabled] { opacity: 0.6; cursor: progress; }
-/* Hover (mouse) and tap (touch): lilac button turns mint; mustard button inverts to dark green with mustard text */
-.button { transition: background-color .15s ease, color .15s ease; }
-.button:active { background: var(--mint); color: var(--green); }
-.button--mustard:active { background: var(--green); color: var(--mustard); }
+/* Hover (mouse) and tap (touch): lilac button pops up with a hard mustard shadow; mustard button inverts to dark green with mustard text */
+.button { transition: background-color .15s ease, color .15s ease, transform .15s ease, box-shadow .15s ease; }
+.button:active { transform: translate(-4px, -4px); box-shadow: 6px 6px 0 var(--mustard); }
+.button--mustard:active { background: var(--green); color: var(--mustard); transform: none; box-shadow: none; }
 @media (hover: hover) {
-  .button:hover { background: var(--mint); color: var(--green); }
-  .button--mustard:hover { background: var(--green); color: var(--mustard); }
+  .button:hover { transform: translate(-4px, -4px); box-shadow: 6px 6px 0 var(--mustard); }
+  .button--mustard:hover { background: var(--green); color: var(--mustard); transform: none; box-shadow: none; }
 }
 
 /* Ticker: the date strip scrolling left, smileys between. */
