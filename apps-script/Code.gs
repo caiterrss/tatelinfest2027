@@ -116,13 +116,14 @@ function notify_(r) {
   if (SEND_CONFIRMATION_EMAIL && /@/.test(r.email)) {
     const body = r.going
       ? 'Hi ' + r.firstName + ',\n\n' +
-        (names.length > 1 ? 'Wristbands booked for: ' + names.join(', ') + '.' : 'Your wristband is booked!') +
-        ' See you at Tatelinfest.\n\n' +
+        'Ticket secured! You\'re going to Tatelinfest 2027!' +
+        (names.length > 1 ? '\n\nTickets secured for: ' + names.join(', ') + '.' : '') + '\n\n' +
         'Friday 10 September 2027, 5pm to 1am\nThe Depot, 1 Carpenters Mews, North Road, London N7 9EF\n' +
-        'Dress code: summer cocktail. No under 14s.\n\nCaitlin & James'
+        'Dress code: summer cocktail. No under 14s.\n\n' +
+        'Check out our useful information: https://caiterrss.github.io/tatelinfest2027/useful-information.html\n\nCaitlin & James'
       : 'Hi ' + r.firstName + ',\n\nYour RSVP has been received. We\'re sorry to hear you can\'t make it to Tatelinfest 2027! ' +
         'Your ticket has been returned to the box office, but we\'ll make sure the headliners know you\'re sending your love from afar.\n\nCaitlin & James';
-    MailApp.sendEmail({ to: r.email, subject: 'Tatelinfest 2027: your RSVP', body: body, name: 'Tatelinfest' });
+    MailApp.sendEmail({ to: r.email, subject: r.going ? 'Tatelinfest 2027: ticket secured!' : 'Tatelinfest 2027: your RSVP', body: body, name: 'Tatelinfest' });
   }
   if (NOTIFY_EMAIL) {
     const header = COLUMNS.map(function (c) { return c[1]; });

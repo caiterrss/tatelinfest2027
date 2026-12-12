@@ -252,9 +252,9 @@ textarea.input { min-height: 96px; resize: vertical; }
 .choice span { display: grid; place-items: center; min-height: 64px; padding: 10px 14px; border: 3px solid var(--green); border-radius: var(--radius-pill);
   background: var(--cream); text-align: center; font-size: 17px; line-height: 1.15; }
 .choice input:checked + span { background: var(--green); border-color: var(--green); color: var(--cream); }
-.choice span { transition: background-color .15s ease, color .15s ease, transform .15s ease, box-shadow .15s ease; }
-.choice input:active + span { background: var(--green); color: var(--white); transform: translate(-4px, -4px); box-shadow: 6px 6px 0 var(--mustard); }
-@media (hover: hover) { .choice:hover span { background: var(--green); color: var(--white); transform: translate(-4px, -4px); box-shadow: 6px 6px 0 var(--mustard); } }
+.choice span { transition: background-color .15s ease, color .15s ease; }
+.choice input:active + span { background: var(--green); color: var(--white); }
+@media (hover: hover) { .choice:hover span { background: var(--green); color: var(--white); } }
 .choice input:focus-visible + span { outline: 3px solid var(--green); outline-offset: 3px; }
 .when-attending[hidden] { display: none; }
 .form .button { justify-self: start; }
