@@ -12,6 +12,10 @@
 .photo { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .photo--gap { background: var(--mint) url("../images/smiley.svg") center / clamp(56px, 18%, 110px) no-repeat; }
 
+/* Getty Images embed: 594px wide at most, and narrower on phones */
+.photo-embed { max-width: 594px; margin: 32px auto; text-align: center; }
+.photo-embed iframe { max-width: 100%; }
+
 /* Front page */
 .news-card { position: relative; }
 .news-card h2 { font-size: 22px; }
