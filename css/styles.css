@@ -94,24 +94,20 @@ h1, h2, h3, p { margin: 0; }
   font-family: var(--font-display); font-weight: 700; text-transform: uppercase; text-align: center;
   font-size: clamp(22px, 3.4vw, 48px); line-height: 1.2; }
 
-/* Blobs: the site's own hand-drawn SVG shapes, used as masks so the colour comes from tokens. */
-.blob { position: relative; isolation: isolate; color: var(--green); padding: clamp(40px, 7vw, 80px) clamp(32px, 6vw, 72px); }
-.blob::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--blob-color, var(--mustard)); opacity: var(--blob-opacity);
-  -webkit-mask: var(--blob-shape, url("../images/blob-2.svg")) center / 100% 100% no-repeat; mask: var(--blob-shape, url("../images/blob-2.svg")) center / 100% 100% no-repeat; }
-.blob--mustard { --blob-color: var(--mustard); }
-.blob--lilac { --blob-color: var(--lilac); }
-.blob--tomato { --blob-color: var(--tomato); }
-.blob--shape-1 { --blob-shape: url("../images/blob-1.svg"); }
-.blob--shape-2 { --blob-shape: url("../images/blob-2.svg"); }
-.blob--shape-3 { --blob-shape: url("../images/blob-3.svg"); }
-/* RSVP desktop: same shapes with a blunter, rounder right end */
-.rsvp-facts .blob--shape-1 { --blob-shape: url("../images/blob-rsvp-1.svg"); }
-.rsvp-facts .blob--shape-3 { --blob-shape: url("../images/blob-rsvp-2.svg"); }
-.blob h2 { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; font-size: clamp(24px, 3vw, 32px); line-height: 0.95; margin-bottom: 0.5em; }
-.blob p + p { margin-top: 0.8em; }
-/* White on tomato is 4.1:1: passes for headings (large text), just under the 4.5:1 guideline for body text. */
-.blob--tomato, .blob--tomato h2 { color: var(--white); }
-
+/* Boxes: festival green with a bright frame, and the title on a tilted strip in the same colour. */
+.box { --frame: var(--mustard); --strip-ink: var(--green); position: relative; padding: 32px 34px 36px; border: 7px solid var(--frame); border-radius: 24px;
+  background: var(--green); color: var(--cream); }
+.box--lilac { --frame: var(--lilac); }
+.box--tomato { --frame: var(--tomato); --strip-ink: var(--white); }
+.box h2 { margin: 0 0 22px -8px; font-family: var(--font-display); font-weight: 700; text-transform: uppercase; font-size: 30px; line-height: 1.36;
+  transform: rotate(-1.5deg); transform-origin: 0 100%; }
+.box h2 span { padding: 0.2em 0.4em; background: var(--frame); color: var(--strip-ink); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.box--small h2 { font-size: 25px; margin-left: -14px; }
+.box p + p { margin-top: 0.8em; }
+.box a { overflow-wrap: anywhere; }
+@media (min-width: 861px) and (max-width: 1240px) { .box h2 { font-size: 24px; } .box--small h2 { font-size: 20px; } }
+@media (max-width: 860px) { .box { padding: 24px 18px 26px; border-width: 5px; } .box h2, .box--small h2 { font-size: 23px; margin-left: -6px; } }
+@media (max-width: 480px) { .box h2, .box--small h2 { font-size: 20px; } }
 .sticker { position: absolute; z-index: 2; pointer-events: none; }
 .smiley { width: clamp(64px, 9vw, 110px); }
 
@@ -147,87 +143,29 @@ h1, h2, h3, p { margin: 0; }
 /* Bigger than the right-hand ball, nestled into the curve of the last paragraph. */
 .story__disco-left { left: -53%; top: 120%; transform: translateY(-50%); width: clamp(170px, 28vw, 360px); }
 
-/* ---------- Info & RSVP collage ---------- */
+/* ---------- Useful information & RSVP ---------- */
 .collage-page { position: relative; overflow: hidden; padding: 48px var(--space-7) 96px; }
-.collage { position: relative; max-width: 1240px; margin: 40px auto 0; display: grid; grid-template-columns: repeat(12, 1fr); gap: 0 8px; align-items: start; }
-.collage > * { position: relative; }
-.c-getthere { grid-column: 1 / span 6; grid-row: 1; }
-.c-stay { grid-column: 7 / span 5; grid-row: 1; margin-top: 160px; align-self: end; }
-.c-dress { grid-column: 1 / span 4; grid-row: 3; margin-top: -30px; }
-.c-gifts { grid-column: 5 / span 4; grid-row: 3; margin-top: -30px; }
-.c-kids { grid-column: 9 / span 4; grid-row: 3; margin-top: -30px; }
-.map { display: block; width: 100%; height: clamp(300px, 34vw, 420px); border: 0; border-radius: 24px; background: var(--cream); }
-/* Map: centred under the two top blobs, overlapping their bottom corners */
-.c-map { grid-column: 1 / -1; grid-row: 2; justify-self: center; width: min(48vw, 627px); margin-top: var(--map-lift, -40px); z-index: 3; }
-/* Useful information: every blob has its own shape, sized so all the text sits inside it with room to spare */
-.collage .blob { padding: 56px 11%; }
-.collage .blob a { overflow-wrap: anywhere; }
-.getthere-smiley { left: 8%; bottom: -74px; transform: rotate(-15deg); }
-.heart-disco { --s: clamp(156px, 20.8vw, 260px); width: var(--s); left: calc(var(--s) * -0.22); top: calc(var(--s) * -1.04); transform: rotate(15deg); z-index: 4; }
-.gifts-smiley { display: none; }
-/* Computers: smiley sits just below "No under 14s" (5px+) and just right of "Wedding gifts" (5px+, the grid gap is 8px) */
-.kids-smiley { left: -43px; top: calc(100% - 45px); transform: rotate(-15deg); }
-/* "Let's party" ball on the top-right corner of Dress code, over the map if they meet */
-.collage .party-disco { --s: clamp(140px, 16vw, 210px); position: relative; grid-column: 1 / span 4; grid-row: 3; justify-self: end; align-self: start;
-  width: var(--s); margin-top: -30px; right: calc(var(--s) * -0.42 + 60px); top: calc(var(--s) * -0.92); transform: rotate(20deg); z-index: 4; }
-@media (max-width: 860px) { .gifts-smiley { display: block; right: 4%; top: -44px; } .kids-smiley { display: none; } }
-.m-sticker { display: none; }
+/* Useful information: boxes in rows. On phones they stack in the order they come in the HTML. */
+.info { position: relative; max-width: 1240px; margin: 0 auto; }
+.info__disco { right: 0; top: -24px; width: clamp(110px, calc(40vw - 290px), 180px); transform: rotate(12deg); }
+.info__grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-flow: dense; gap: 24px; margin-top: 40px; }
+.info__grid .box { grid-column: span 3; }
+.info__grid .box--full { grid-column: 1 / -1; }
+.info__grid .box--small { grid-column: span 2; }
+.info__grid .box--large { grid-column: span 4; }
+.map { display: block; width: 100%; height: clamp(300px, 34vw, 420px); margin-top: 24px; border: 0; border-radius: 16px; background: var(--cream); }
 @media (max-width: 860px) {
-  .getthere-smiley { display: none; }
-  .c-getthere { z-index: 5; }
-  .collage .sticker.m-sticker.getthere-disco { display: block; --s: 160px; width: var(--s); right: -14px; bottom: calc(var(--s) * -0.82); transform: rotate(-30deg); z-index: 5; }
-  .gifts-smiley { right: auto; left: 4%; transform: rotate(20deg); }
-  .c-gifts { z-index: 5; }
-  .collage .sticker.m-sticker.kids-heart { display: block; --s: 165px; width: var(--s); right: 2%; top: -122px; transform: rotate(15deg); z-index: 6; }
-  .c-kids { z-index: 6; }
+  .info__disco { display: none; }
+  .info__grid { margin-top: 28px; }
+  .info__grid .box { grid-column: 1 / -1; }
 }
-@media (max-width: 480px) {
-  .collage .sticker.m-sticker.kids-heart { --s: 135px; top: -116px; }
-  .collage .sticker.m-sticker.getthere-disco { --s: 118px; bottom: calc(var(--s) * -0.82 + 6px); }
-}
-@media (max-width: 440px) {
-  .collage .sticker.m-sticker.kids-heart { right: 0; }
-}
-.c-getthere { --blob-shape: url("../images/blob-info-1.svg"); }
-.c-stay { --blob-shape: url("../images/blob-info-2.svg"); }
-.c-dress { --blob-shape: url("../images/blob-info-3.svg"); }
-.collage .c-gifts { --blob-shape: url("../images/blob-info-4.svg"); padding: 64px 13%; }
-.c-kids { --blob-shape: url("../images/blob-info-5.svg"); }
-@media (max-width: 860px) {
-  .collage { grid-template-columns: 1fr; gap: 12px; }
-  .collage > * { grid-column: 1 / -1 !important; grid-row: auto !important; margin-top: 0 !important; }
-  .collage .c-map { width: 100%; margin-top: var(--map-lift-m, -40px) !important; }
-  .collage .c-dress { margin-top: -42px !important; }
-  .collage .c-kids { margin-top: 21px !important; }
-  .collage .c-stay { margin-top: 4px !important; }
-}
-
 /* RSVP */
 .rsvp-layout { max-width: 1240px; margin: 40px auto 0; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; align-items: start; }
-.rsvp-facts { position: relative; z-index: 0; display: grid; gap: 0; }
+.rsvp-facts { display: grid; gap: 24px; }
 .rsvp-layout > :first-child { position: relative; z-index: 1; }
-/* The ticket slightly overlaps the blobs; their text shifts right to stay clear. */
-@media (min-width: 901px) {
-  .rsvp-layout { gap: 0; }
-  /* Blobs tuck well under the ticket; their text starts just clear of its edge. */
-  .rsvp-facts { margin-left: -150px; }
-  .rsvp-facts .blob { padding-left: 176px; }
-}
-@media (min-width: 901px) and (max-width: 1150px) {
-  .rsvp-facts .blob { padding-right: 72px; }
-}
-.rsvp-facts .blob h2 + p { margin-bottom: 1em; }
-/* Smiley sits in the corner right of "When", above the end of the date line. */
-.fact-when { position: relative; display: inline-block; }
-.fact-when__smiley { right: -4px; bottom: calc(100% - 1.9em); width: clamp(76px, 10vw, 124px); transform: rotate(30deg); }
-.fact-know { white-space: nowrap; }
-/* Disco ball sits in the gap between the two tomato shapes. */
-.fact-disco { position: relative; z-index: 2; display: block; pointer-events: none;
-  --disco-size: 220px; --disco-right: 0px; width: var(--disco-size); margin: calc(var(--disco-size) * -0.39) var(--disco-right) calc(var(--disco-size) * -0.41) auto;
-  transform: translate(-35px, -5px) rotate(-10deg); }
-@media (max-width: 1150px) { .fact-disco { --disco-size: 195px; --disco-right: 16px; } }
-@media (max-width: 900px) { .fact-disco { --disco-size: 175px; --disco-right: 40px; } }
-.fact-know-blob { padding-top: var(--know-top, 104px); padding-bottom: var(--know-bottom, 64px); }
+.fact-smiley { right: 14px; top: -30px; width: clamp(68px, 8vw, 104px); transform: rotate(20deg); }
+.fact-disco { right: -8px; bottom: -112px; width: 170px; transform: rotate(-10deg); }
+@media (max-width: 900px) { .fact-smiley { display: none; } .fact-disco { right: 8px; bottom: -60px; width: 104px; } }
 @media (max-width: 900px) { .rsvp-layout { grid-template-columns: 1fr; } }
 
 .ticket { position: relative; background: var(--lilac); color: var(--green); border-radius: 36px; padding: clamp(24px, 4vw, 44px);
@@ -280,8 +218,6 @@ textarea.input { min-height: 96px; resize: vertical; }
 @media (max-width: 860px) {
   .collage-page { padding-left: 16px; padding-right: 16px; }
   .collage-page .page-title { padding-left: 12px; }
-  .blob { padding: 64px 40px 56px; }
-  .collage .sticker:not(.smiley), .rsvp-facts .sticker:not(.smiley) { display: none; }
 }
 @media (max-width: 700px) {
   .hero__date { margin-top: calc(var(--title-size) * -0.05); }
@@ -325,26 +261,15 @@ html.in-queue .queue { position: fixed; inset: 0; z-index: 100; display: flex; f
 .queue__skip { margin-top: 8px; padding: 6px 4px; border: 0; background: none; color: var(--white); font: inherit; font-size: 16px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .queue__smiley { animation: none; } .queue { transition: none; } }
 
-.ticket-smiley, .know-disco { display: none; }
-/* Phones and small tablets: When/Where shape, then the ticket overlapping it, then Good to know, then the disco ball (as on the Wix mobile site). */
+.ticket-smiley { display: none; }
+/* Phones and small tablets: When and Where, then the ticket, then Good to know. */
 @media (max-width: 900px) {
   .rsvp-facts { display: contents; }
-  .rsvp-facts .blob { margin-left: -12px; margin-right: -12px; }
-  .rsvp-facts > .blob:first-child { order: 1; padding: 18px calc(12% + 12px) 60px; --blob-shape: url("../images/blob-lozenge-1.svg"); }
-  .rsvp-facts .blob p:last-child { margin-bottom: 0; }
-  /* 20px between the shapes' text and the ticket */
-  .rsvp-layout > :first-child { order: 2; margin-top: -64px; }
-  .rsvp-facts .fact-know-blob { order: 3; margin-top: -64px; padding: 60px calc(12% + 12px) 18px; --blob-shape: url("../images/blob-lozenge-2.svg"); }
-  .rsvp-facts .fact-disco { display: none; }
-  /* Placed by js/rsvp.js in the gap under "information", right of "details!)" */
-  .know-disco { display: block; position: absolute; z-index: 2; pointer-events: none; width: min(37vw, 156px); transform: rotate(-10deg); }
-  .fact-when__smiley { display: none; }
-  .ticket-smiley { display: block; right: -14px; top: calc(-0.7 * clamp(58px, 16vw, 86px)); width: clamp(58px, 16vw, 86px); transform: rotate(25deg); z-index: 3; }
+  .rsvp-facts .box { order: 1; }
+  .rsvp-layout > :first-child { order: 2; }
+  .rsvp-facts .fact-know { order: 3; }
+  .ticket-smiley { display: block; right: -8px; top: calc(-0.55 * clamp(58px, 16vw, 86px)); width: clamp(58px, 16vw, 86px); transform: rotate(25deg); z-index: 3; }
 }
-@media (max-width: 440px) {
-  .rsvp-facts .blob h2 { font-size: 21px; }
-}
-
 /* Line-up (countdown until the reveal on 31 May 2027) */
 .lineup-page { padding: 40px 16px 0; }
 .lineup-page .poster { position: relative; max-width: 760px; margin: 0 auto; }

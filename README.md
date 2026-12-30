@@ -57,6 +57,6 @@ The first page someone opens in a visit shows a pretend ticket queue for about 1
 
 ## Notes
 
-- Colours and type come from the Tatelinfest design system. Text on mustard and lilac is festival green (#097d4c); text on tomato is near-black, because green on tomato is unreadable.
+- Colours and type come from the Tatelinfest design system. Useful information and the RSVP details sit in green boxes with a bright frame (`.box`, `.box--lilac`, `.box--tomato` in `css/styles.css`). Text on mustard and lilac is festival green (#097d4c); text on tomato is white.
 - Fonts: Horizon Bold (Fontense) and Bugaki (Kulokale Studio) are the files from the Wix site. Bugaki is licensed for personal use, which covers a wedding site.
 - The hotel map on the Useful information page is a Google Maps embed searching for hotels near The Depot.
