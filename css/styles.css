@@ -45,9 +45,9 @@ h1, h2, h3, p { margin: 0; }
 :focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
 
 /* ---------- Nav ---------- */
-.nav { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-5); row-gap: 4px;
+.nav { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; column-gap: 18px; row-gap: 4px;
   min-height: var(--space-20); padding: 12px var(--space-7); background: var(--green); }
-.nav a { color: var(--white); text-decoration: none; font-size: 20px; }
+.nav a { color: var(--white); text-decoration: none; font-size: 19px; }
 .nav a:hover, .nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 640px) { .nav { column-gap: 16px; padding: 12px 20px; } .nav a { font-size: 17px; } }
 

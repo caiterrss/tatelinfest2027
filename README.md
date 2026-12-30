@@ -6,6 +6,10 @@ The Tatelinfest wedding website, rebuilt as a plain static site from the origina
 index.html                 About Tatelinfest 2027
 rsvp.html                  Get your tickets (RSVP), with the RSVP form
 useful-information.html    Useful information
+lineup.html                Line-up (order of the day)
+news.html                  Latest news (the front page)
+news-*.html                one page per news story
+css/news.css               styles for the news pages
 css/styles.css             design tokens + all styles
 js/config.js               where the RSVP form sends answers (paste your URL here)
 js/rsvp.js                 the RSVP form's behaviour
@@ -44,6 +48,12 @@ Guests never get access to the spreadsheet: the script writes on your behalf, an
 ## The ticket queue
 
 The first page someone opens in a visit shows a pretend ticket queue for about 10 seconds, then takes them to the About page. It shows once per visit; closing the browser resets it. To change the status lines or how long it lasts, edit the top of `js/queue.js`.
+
+## Latest news
+
+- **Fill a photo gap:** put the photo in `images/`, then search the news pages for `PHOTO GAP` and swap `<div class="photo photo--gap"></div>` for `<img class="photo" src="images/your-photo.jpg" alt="What's in the photo">`. Each story's photo appears twice: on `news.html` and on its own page.
+- **Second charity:** in `news-gifts.html`, search for `ADD:`.
+- **Add a story:** copy a `news-*.html` page, change the words, then copy an `<article class="news-card">` in `news.html` and link it. Add it to the "More news" lists too.
 
 ## Notes
 
